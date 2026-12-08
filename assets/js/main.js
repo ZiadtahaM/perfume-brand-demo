@@ -31,9 +31,16 @@ const STORE_WHATSAPP = "";
       text = "السلام عليكم، أرغب بالاستفسار عن عطوركم.";
     }
 
-    btn.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
-    btn.target = "_blank";
-    btn.rel = "noopener";
+    if (digits) {
+      btn.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
+      btn.target = "_blank";
+      btn.rel = "noopener";
+    } else {
+      /* No store number configured: the buttons stay in-page links to the contact
+         section rather than opening WhatsApp with no conversation. */
+      btn.href = "#contact";
+      btn.removeAttribute("target");
+    }
   });
 })();
 
